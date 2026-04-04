@@ -1,0 +1,49 @@
+[2026-04-04T14:34:01.078+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-04T14:34:01.147+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_ops_medallion_pipeline.silver_transform manual__2026-04-04T14:33:28.865906+00:00 [queued]>
+[2026-04-04T14:34:01.167+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_ops_medallion_pipeline.silver_transform manual__2026-04-04T14:33:28.865906+00:00 [queued]>
+[2026-04-04T14:34:01.175+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-04-04T14:34:01.225+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): silver_transform> on 2026-04-04 14:33:28.865906+00:00
+[2026-04-04T14:34:01.260+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'flight_ops_medallion_pipeline', 'silver_transform', 'manual__2026-04-04T14:33:28.865906+00:00', '--job-id', '45', '--raw', '--subdir', 'DAGS_FOLDER/flight-pipeline.py', '--cfg-path', '/tmp/tmpeq4ocgw7']
+[2026-04-04T14:34:01.275+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=704) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-04T14:34:01.281+0000] {standard_task_runner.py:64} INFO - Started process 713 to run task
+[2026-04-04T14:34:01.279+0000] {standard_task_runner.py:91} INFO - Job 45: Subtask silver_transform
+[2026-04-04T14:34:01.694+0000] {task_command.py:426} INFO - Running <TaskInstance: flight_ops_medallion_pipeline.silver_transform manual__2026-04-04T14:33:28.865906+00:00 [running]> on host b2f78ee1e56a
+[2026-04-04T14:34:02.078+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='flight_ops_medallion_pipeline' AIRFLOW_CTX_TASK_ID='silver_transform' AIRFLOW_CTX_EXECUTION_DATE='2026-04-04T14:33:28.865906+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-04T14:33:28.865906+00:00'
+[2026-04-04T14:34:02.080+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-04T14:34:02.488+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-04T14:34:02.491+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/scripts/silver_transform.py", line 25, in run_silver_transform
+    df_raw.columns = [
+    ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/generic.py", line 6218, in __setattr__
+    return object.__setattr__(self, name, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "properties.pyx", line 69, in pandas._libs.properties.AxisProperty.__set__
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/generic.py", line 767, in _set_axis
+    self._mgr.set_axis(axis, labels)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/internals/managers.py", line 227, in set_axis
+    self._validate_set_axis(axis, new_labels)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/internals/base.py", line 85, in _validate_set_axis
+    raise ValueError(
+ValueError: Length mismatch: Expected axis has 17 elements, new values have 16 elements
+[2026-04-04T14:34:02.575+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=flight_ops_medallion_pipeline, task_id=silver_transform, run_id=manual__2026-04-04T14:33:28.865906+00:00, execution_date=20260404T143328, start_date=20260404T143401, end_date=20260404T143402
+[2026-04-04T14:34:02.603+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 45 for task silver_transform (Length mismatch: Expected axis has 17 elements, new values have 16 elements; 713)
+[2026-04-04T14:34:02.666+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-04-04T14:34:02.747+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-04T14:34:02.762+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

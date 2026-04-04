@@ -1,0 +1,18 @@
+[2026-04-04T15:13:08.316+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-04T15:13:08.395+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_ops_medallion_pipeline.bronze_ingest manual__2026-04-04T15:12:54.920180+00:00 [queued]>
+[2026-04-04T15:13:08.411+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_ops_medallion_pipeline.bronze_ingest manual__2026-04-04T15:12:54.920180+00:00 [queued]>
+[2026-04-04T15:13:08.413+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-04-04T15:13:08.435+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): bronze_ingest> on 2026-04-04 15:12:54.920180+00:00
+[2026-04-04T15:13:08.456+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'flight_ops_medallion_pipeline', 'bronze_ingest', 'manual__2026-04-04T15:12:54.920180+00:00', '--job-id', '70', '--raw', '--subdir', 'DAGS_FOLDER/flight-pipeline.py', '--cfg-path', '/tmp/tmpz4pvy64p']
+[2026-04-04T15:13:08.461+0000] {standard_task_runner.py:91} INFO - Job 70: Subtask bronze_ingest
+[2026-04-04T15:13:08.462+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=1104) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-04T15:13:08.463+0000] {standard_task_runner.py:64} INFO - Started process 1113 to run task
+[2026-04-04T15:13:08.639+0000] {task_command.py:426} INFO - Running <TaskInstance: flight_ops_medallion_pipeline.bronze_ingest manual__2026-04-04T15:12:54.920180+00:00 [running]> on host b2f78ee1e56a
+[2026-04-04T15:13:08.819+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='flight_ops_medallion_pipeline' AIRFLOW_CTX_TASK_ID='bronze_ingest' AIRFLOW_CTX_EXECUTION_DATE='2026-04-04T15:12:54.920180+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-04T15:12:54.920180+00:00'
+[2026-04-04T15:13:08.821+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-04T15:13:10.018+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-04-04T15:13:10.019+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-04T15:13:10.039+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=flight_ops_medallion_pipeline, task_id=bronze_ingest, run_id=manual__2026-04-04T15:12:54.920180+00:00, execution_date=20260404T151254, start_date=20260404T151308, end_date=20260404T151310
+[2026-04-04T15:13:10.089+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-04-04T15:13:10.143+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-04-04T15:13:10.149+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

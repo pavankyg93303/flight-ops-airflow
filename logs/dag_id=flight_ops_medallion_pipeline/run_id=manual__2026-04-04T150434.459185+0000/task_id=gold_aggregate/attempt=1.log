@@ -1,0 +1,56 @@
+[2026-04-04T15:05:06.121+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-04T15:05:06.243+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_ops_medallion_pipeline.gold_aggregate manual__2026-04-04T15:04:34.459185+00:00 [queued]>
+[2026-04-04T15:05:06.266+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_ops_medallion_pipeline.gold_aggregate manual__2026-04-04T15:04:34.459185+00:00 [queued]>
+[2026-04-04T15:05:06.268+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-04-04T15:05:06.310+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): gold_aggregate> on 2026-04-04 15:04:34.459185+00:00
+[2026-04-04T15:05:06.359+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'flight_ops_medallion_pipeline', 'gold_aggregate', 'manual__2026-04-04T15:04:34.459185+00:00', '--job-id', '63', '--raw', '--subdir', 'DAGS_FOLDER/flight-pipeline.py', '--cfg-path', '/tmp/tmpmvuk8i5y']
+[2026-04-04T15:05:06.374+0000] {standard_task_runner.py:91} INFO - Job 63: Subtask gold_aggregate
+[2026-04-04T15:05:06.380+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=1004) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-04T15:05:06.385+0000] {standard_task_runner.py:64} INFO - Started process 1013 to run task
+[2026-04-04T15:05:06.579+0000] {task_command.py:426} INFO - Running <TaskInstance: flight_ops_medallion_pipeline.gold_aggregate manual__2026-04-04T15:04:34.459185+00:00 [running]> on host b2f78ee1e56a
+[2026-04-04T15:05:06.776+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='flight_ops_medallion_pipeline' AIRFLOW_CTX_TASK_ID='gold_aggregate' AIRFLOW_CTX_EXECUTION_DATE='2026-04-04T15:04:34.459185+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-04T15:04:34.459185+00:00'
+[2026-04-04T15:05:06.782+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-04T15:05:06.945+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-04T15:05:06.947+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/scripts/gold_aggregate.py", line 14, in run_gold_aggregate
+    .agg(
+     ^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/groupby/generic.py", line 1445, in aggregate
+    result = op.agg()
+             ^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/apply.py", line 175, in agg
+    return self.agg_dict_like()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/apply.py", line 406, in agg_dict_like
+    return self.agg_or_apply_dict_like(op_name="agg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/apply.py", line 1390, in agg_or_apply_dict_like
+    result_index, result_data = self.compute_dict_like(
+                                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/apply.py", line 445, in compute_dict_like
+    func = self.normalize_dictlike_arg(op_name, selected_obj, func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/apply.py", line 639, in normalize_dictlike_arg
+    raise KeyError(f"Column(s) {list(cols)} do not exist")
+KeyError: "Column(s) ['icao24', 'on_ground'] do not exist"
+[2026-04-04T15:05:06.990+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=flight_ops_medallion_pipeline, task_id=gold_aggregate, run_id=manual__2026-04-04T15:04:34.459185+00:00, execution_date=20260404T150434, start_date=20260404T150506, end_date=20260404T150506
+[2026-04-04T15:05:07.014+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 63 for task gold_aggregate ("Column(s) ['icao24', 'on_ground'] do not exist"; 1013)
+[2026-04-04T15:05:07.045+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-04-04T15:05:07.096+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-04T15:05:07.101+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
