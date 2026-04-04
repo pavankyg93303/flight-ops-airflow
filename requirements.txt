@@ -1,0 +1,2 @@
+# to let python read .env variables
+python-dotenv
