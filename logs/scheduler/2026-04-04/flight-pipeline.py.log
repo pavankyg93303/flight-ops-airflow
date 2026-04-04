@@ -2627,3 +2627,31 @@ airflow.exceptions.AirflowException: `python_callable` param must be callable
 [2026-04-04T15:15:34.474+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:15:34.473+0000] {dag.py:3089} INFO - Sync 1 DAGs
 [2026-04-04T15:15:34.596+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:15:34.596+0000] {dag.py:3947} INFO - Setting next_dagrun for flight_ops_medallion_pipeline to 2026-04-04 15:00:00+00:00, run_after=2026-04-04 15:30:00+00:00
 [2026-04-04T15:15:34.697+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/flight-pipeline.py took 2.209 seconds
+[2026-04-04T15:16:05.064+0000] {processor.py:161} INFO - Started process (PID=1144) to work on /opt/airflow/dags/flight-pipeline.py
+[2026-04-04T15:16:05.067+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/flight-pipeline.py for tasks to queue
+[2026-04-04T15:16:05.072+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:16:05.071+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/flight-pipeline.py
+[2026-04-04T15:16:06.545+0000] {processor.py:840} INFO - DAG(s) 'flight_ops_medallion_pipeline' retrieved from /opt/airflow/dags/flight-pipeline.py
+[2026-04-04T15:16:06.604+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:16:06.603+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-04-04T15:16:06.645+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:16:06.644+0000] {dag.py:3947} INFO - Setting next_dagrun for flight_ops_medallion_pipeline to 2026-04-04 15:00:00+00:00, run_after=2026-04-04 15:30:00+00:00
+[2026-04-04T15:16:06.679+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/flight-pipeline.py took 1.633 seconds
+[2026-04-04T15:16:36.922+0000] {processor.py:161} INFO - Started process (PID=1146) to work on /opt/airflow/dags/flight-pipeline.py
+[2026-04-04T15:16:36.924+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/flight-pipeline.py for tasks to queue
+[2026-04-04T15:16:36.927+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:16:36.927+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/flight-pipeline.py
+[2026-04-04T15:16:37.655+0000] {processor.py:840} INFO - DAG(s) 'flight_ops_medallion_pipeline' retrieved from /opt/airflow/dags/flight-pipeline.py
+[2026-04-04T15:16:37.695+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:16:37.695+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-04-04T15:16:37.724+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:16:37.723+0000] {dag.py:3947} INFO - Setting next_dagrun for flight_ops_medallion_pipeline to 2026-04-04 15:00:00+00:00, run_after=2026-04-04 15:30:00+00:00
+[2026-04-04T15:16:37.752+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/flight-pipeline.py took 0.839 seconds
+[2026-04-04T15:17:07.990+0000] {processor.py:161} INFO - Started process (PID=1148) to work on /opt/airflow/dags/flight-pipeline.py
+[2026-04-04T15:17:07.992+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/flight-pipeline.py for tasks to queue
+[2026-04-04T15:17:07.995+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:17:07.994+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/flight-pipeline.py
+[2026-04-04T15:17:08.772+0000] {processor.py:840} INFO - DAG(s) 'flight_ops_medallion_pipeline' retrieved from /opt/airflow/dags/flight-pipeline.py
+[2026-04-04T15:17:08.815+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:17:08.814+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-04-04T15:17:08.845+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:17:08.844+0000] {dag.py:3947} INFO - Setting next_dagrun for flight_ops_medallion_pipeline to 2026-04-04 15:00:00+00:00, run_after=2026-04-04 15:30:00+00:00
+[2026-04-04T15:17:08.869+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/flight-pipeline.py took 0.889 seconds
+[2026-04-04T15:17:39.133+0000] {processor.py:161} INFO - Started process (PID=1150) to work on /opt/airflow/dags/flight-pipeline.py
+[2026-04-04T15:17:39.135+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/flight-pipeline.py for tasks to queue
+[2026-04-04T15:17:39.138+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:17:39.137+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/flight-pipeline.py
+[2026-04-04T15:17:40.085+0000] {processor.py:840} INFO - DAG(s) 'flight_ops_medallion_pipeline' retrieved from /opt/airflow/dags/flight-pipeline.py
+[2026-04-04T15:17:40.131+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:17:40.131+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-04-04T15:17:40.167+0000] {logging_mixin.py:188} INFO - [2026-04-04T15:17:40.166+0000] {dag.py:3947} INFO - Setting next_dagrun for flight_ops_medallion_pipeline to 2026-04-04 15:00:00+00:00, run_after=2026-04-04 15:30:00+00:00
+[2026-04-04T15:17:40.196+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/flight-pipeline.py took 1.072 seconds
